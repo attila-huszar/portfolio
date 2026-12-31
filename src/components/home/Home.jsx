@@ -3,11 +3,11 @@ import { InfoContext } from '../../context/InfoProvider'
 import { ThemeContext } from '../../context/ThemeProvider'
 import { Box } from '@mui/material'
 import selfPortrait from '../../assets/Attila_Huszar_pic_sm-nobg.webp'
-import selfPortraitFallBack from '../../assets/Attila_Huszar_pic_sm-nobg.png'
+import selfPortraitFallback from '../../assets/Attila_Huszar_pic_sm-nobg.png'
 import { EmojiBullet } from './EmojiBullet'
 import { SocialIcon } from './SocialIcon'
 import { PendingFetch } from '../PendingFetch'
-import style from './Home.module.scss'
+import style from './Home.module.css'
 
 export function Home() {
   const info = useContext(InfoContext)
@@ -29,10 +29,10 @@ export function Home() {
         mt: { xs: '100px', md: 0 },
       }}>
       <Box
-        className={style.shadowed}
+        className="shadow"
         component="img"
         src={selfPortrait}
-        onError={(e) => (e.currentTarget.src = selfPortraitFallBack)}
+        onError={(e) => (e.currentTarget.src = selfPortraitFallback)}
         alt="developer portrait"
         style={{
           background: isDarkMode
@@ -52,12 +52,8 @@ export function Home() {
       <Box
         style={{
           borderRadius: '1rem',
-          background: isDarkMode
-            ? 'rgba(0, 0, 0, 0.2)'
-            : 'rgba(255, 255, 255, 0.2)',
-          boxShadow: isDarkMode
-            ? 'rgba(0, 0, 0, 0.2) 0 0 10px 0'
-            : 'rgba(33, 35, 38, 0.05) 0 0 10px 0',
+          background: 'var(--surface-background)',
+          boxShadow: 'var(--surface-shadow)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
           padding: '1rem 2rem',

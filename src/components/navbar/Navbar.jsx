@@ -4,7 +4,7 @@ import { ThemeContext } from '../../context/ThemeProvider'
 import { useNavIndicator } from '../../hooks/useNavIndicator'
 import { Box } from '@mui/material'
 import { Toggler } from './Toggler'
-import style from './Navbar.module.scss'
+import style from './Navbar.module.css'
 
 const links = [
   {
@@ -24,7 +24,7 @@ const links = [
 export function Navbar() {
   const { pathname } = useLocation()
   const { navbarRef, tabRefs } = useNavIndicator(links, pathname)
-  const { isDarkMode, theme } = useContext(ThemeContext)
+  const { theme } = useContext(ThemeContext)
 
   return (
     <Box
@@ -36,13 +36,11 @@ export function Navbar() {
         top: '0',
         zIndex: 1,
         fontSize: '18px',
-        textShadow: isDarkMode ? '' : 'rgba(0, 0, 0, 0.24) 0px 3px 8px',
+        textShadow: 'var(--raised-shadow)',
         textTransform: 'uppercase',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
-        background: isDarkMode
-          ? 'rgba(0, 0, 0, 0.2)'
-          : 'rgba(235, 232, 224, 0.6)',
+        background: 'var(--navbar-background)',
       }}
       sx={{
         display: 'flex',

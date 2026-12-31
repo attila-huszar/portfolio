@@ -1,10 +1,10 @@
-import { useState, useContext } from 'react'
+import { useMemo, useState, useContext } from 'react'
 import { blurhashAsGradients } from 'blurhash-gradients'
 import { ThemeContext } from '../../context/ThemeProvider'
 import { Box, Button } from '@mui/material'
 import ChromeIcon from '../../assets/svg/chrome.svg?react'
 import CodeIcon from '../../assets/svg/code.svg?react'
-import style from './PortfolioBlock.module.scss'
+import style from './PortfolioBlock.module.css'
 
 export function PortfolioBlock({
   image,
@@ -15,12 +15,9 @@ export function PortfolioBlock({
   width,
   height,
 }) {
-  const { isDarkMode, theme } = useContext(ThemeContext)
-  const img = new Image()
-  img.src = image
-  const [imgLoaded, setImgLoaded] = useState(img.complete)
-  img.onload = () => setImgLoaded(true)
-  const cssBlurhash = blurhashAsGradients(blurHash)
+  const { theme } = useContext(ThemeContext)
+  const [imgLoaded, setImgLoaded] = useState(false)
+  const cssBlurhash = useMemo(() => blurhashAsGradients(blurHash), [blurHash])
 
   return (
     <Box
@@ -30,16 +27,7 @@ export function PortfolioBlock({
         className={style.link}
         target="_blank"
         rel="noopener noreferrer">
-        <Box
-          className={`${style.wrap} ${style[theme]}`}
-          style={{
-            background: isDarkMode
-              ? 'rgba(0, 0, 0, 0.2)'
-              : 'rgba(255, 255, 255, 0.2)',
-            boxShadow: isDarkMode
-              ? 'rgba(0, 0, 0, 0.2) 0 0 10px 0'
-              : 'rgba(33, 35, 38, 0.05) 0 0 10px 0',
-          }}>
+        <Box className={`${style.wrap} ${style[theme]}`}>
           <Box
             style={{
               width,
@@ -55,6 +43,7 @@ export function PortfolioBlock({
               component="img"
               src={image}
               alt={`Screenshot of ${title}`}
+              onLoad={() => setImgLoaded(true)}
               style={{
                 position: 'absolute',
                 top: 0,

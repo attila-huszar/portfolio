@@ -1,0 +1,29 @@
+.dark {
+  color-scheme: dark;
+  color: var(--color-light);
+}
+
+.dark a {
+  color: var(--color-light);
+}
+
+.dark a:hover,
+.dark a:focus {
+  color: var(--color-primary);
+  transition: color 0.4s ease;
+}
+
+.light {
+  color-scheme: light;
+  color: var(--color-dark);
+}
+
+.light a {
+  color: var(--color-dark);
+}
+
+.light a:hover,
+.light a:focus {
+  color: var(--color-secondary);
+  transition: color 0.4s ease;
+}

@@ -6,7 +6,7 @@ import { Navbar } from './navbar/Navbar'
 import { Home } from './home/Home'
 import { About } from './about/About'
 import { Portfolio } from './portfolio/Portfolio'
-import style from './Layout.module.scss'
+import style from './Layout.module.css'
 import CopyLeft from '../assets/svg/copyleft.svg?react'
 
 export function Layout() {

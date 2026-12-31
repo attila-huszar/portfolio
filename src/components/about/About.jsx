@@ -4,7 +4,7 @@ import { Box } from '@mui/material'
 import { Terminal } from './Terminal'
 import { PendingFetch } from '../PendingFetch'
 import { getNormalizedName } from '../../helpers/getNormalizedName'
-import style from './About.module.scss'
+import style from './About.module.css'
 
 export function About() {
   const info = useContext(InfoContext)
@@ -74,7 +74,7 @@ export function About() {
     )
   }
 
-  function miscText() {
+  function hobbiesText() {
     if (!info) {
       return <PendingFetch />
     }
@@ -117,7 +117,7 @@ export function About() {
       }}>
       <Terminal text={aboutMeText()} />
       <Terminal text={skillsText()} />
-      <Terminal text={miscText()} />
+      <Terminal text={hobbiesText()} />
     </Box>
   )
 }

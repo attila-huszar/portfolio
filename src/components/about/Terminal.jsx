@@ -1,11 +1,11 @@
 import { Box } from '@mui/material'
-import style from './Terminal.module.scss'
+import style from './Terminal.module.css'
 
 export function Terminal({ text }) {
   return (
     <Box
       component="section"
-      className={`${style.terminal} ${style.shadowed}`}
+      className={`${style.terminal} shadow`}
       sx={{ width: { xs: '90%', md: '60%' } }}>
       <Box
         sx={{

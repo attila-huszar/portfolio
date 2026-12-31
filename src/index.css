@@ -1,3 +1,30 @@
+:root {
+  --color-dark: #1f1f1f;
+  --color-light: #f8f8f8;
+  --color-primary: #98c379;
+  --color-secondary: #336699;
+  --color-red: #ff6057;
+  --color-yellow: #ffbd2e;
+  --color-green: #27c93f;
+  --surface-background: rgba(255, 255, 255, 0.2);
+  --surface-shadow: rgba(33, 35, 38, 0.05) 0 0 10px 0;
+  --navbar-background: rgba(235, 232, 224, 0.6);
+  --raised-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  --toggler-background: var(--color-secondary);
+}
+
+:root[data-theme='dark'] {
+  --surface-background: rgba(0, 0, 0, 0.2);
+  --surface-shadow: rgba(0, 0, 0, 0.2) 0 0 10px 0;
+  --navbar-background: rgba(0, 0, 0, 0.2);
+  --raised-shadow: none;
+  --toggler-background: #003892;
+}
+
+.shadow {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+}
+
 *,
 *::before,
 *::after {

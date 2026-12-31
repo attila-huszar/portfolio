@@ -16,13 +16,13 @@ export function useNavIndicator(links, pathname) {
       if (!navbarRef.current || !firstTab || !activeTab) return
 
       const firstTabOffset = firstTab.offsetLeft
-      navbarRef.current.style.setProperty('--_left', `${firstTabOffset}px`)
+      navbarRef.current.style.setProperty('--nav-left', `${firstTabOffset}px`)
       navbarRef.current.style.setProperty(
-        '--_offset',
+        '--nav-offset',
         `${activeTab.offsetLeft - firstTabOffset}px`,
       )
       navbarRef.current.style.setProperty(
-        '--_width',
+        '--nav-width',
         `${activeTab.offsetWidth}px`,
       )
     }

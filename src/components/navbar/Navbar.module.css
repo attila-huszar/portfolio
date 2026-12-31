@@ -1,28 +1,26 @@
-@use '../../variables.modules' as *;
-
 .dark.activeLink {
-  color: $primary;
+  color: var(--color-primary);
 }
 
 .light.activeLink {
-  color: $secondary;
+  color: var(--color-secondary);
 }
 
 .navbar::after {
   content: '';
   position: absolute;
-  left: var(--_left, 0);
+  left: var(--nav-left, 0);
   bottom: 0;
-  width: var(--_width, 60px);
+  width: var(--nav-width, 60px);
   height: 2px;
-  transform: translateX(var(--_offset));
+  transform: translateX(var(--nav-offset));
   transition: transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.27);
 }
 
 .dark.navbar::after {
-  background: $primary;
+  background: var(--color-primary);
 }
 
 .light.navbar::after {
-  background: $secondary;
+  background: var(--color-secondary);
 }

@@ -23,8 +23,8 @@ export function Toggler() {
       style={{
         width: '36px',
         height: '36px',
-        backgroundColor: isDarkMode ? '#003892' : '#336699',
-        boxShadow: isDarkMode ? '' : 'rgba(0, 0, 0, 0.24) 0px 3px 8px',
+        backgroundColor: 'var(--toggler-background)',
+        boxShadow: 'var(--raised-shadow)',
       }}
       onClick={handleChange}>
       <img src={isDarkMode ? iconMoon : iconSun} alt="darkmode toggle" />

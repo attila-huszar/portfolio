@@ -11,8 +11,7 @@
     "blurhash-gradients": "^0.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8",
-    "vite-plugin-svgr": "^5.2.0"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -25,14 +24,18 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vite-plugin-svgr": "^5.2.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "echo \"No test specified\" && exit 0"
+    "test": "vitest run",
+    "test:watch": "vitest"
   }
 }

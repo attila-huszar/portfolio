@@ -1,4 +1,10 @@
-import { createContext, useEffect, useMemo, useState } from 'react'
+import {
+  createContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from 'react'
 
 export const ThemeContext = createContext({
   isDarkMode: false,
@@ -18,11 +24,9 @@ export const ThemeProvider = ({ children }) => {
   const theme = isDarkMode ? 'dark' : 'light'
 
   const toggleDarkMode = () => {
-    setIsDarkMode((prevState) => {
-      const nextState = !prevState
-      localStorage.setItem('dark-mode', JSON.stringify(nextState))
-      return nextState
-    })
+    const nextState = !isDarkMode
+    setIsDarkMode(nextState)
+    localStorage.setItem('dark-mode', JSON.stringify(nextState))
   }
 
   useEffect(() => {
@@ -42,9 +46,13 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [])
 
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
   const value = useMemo(
     () => ({ isDarkMode, theme, toggleDarkMode }),
-    [isDarkMode, theme],
+    [isDarkMode],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
